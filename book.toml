@@ -1,0 +1,11 @@
+[book]
+title = "Atmos"
+description = "Player guide for Atmos, a 2D survival and base-building game."
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+additional-css = ["theme/atmos.css"]
+additional-js = ["theme/atmos.js"]

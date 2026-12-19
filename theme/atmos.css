@@ -1,0 +1,197 @@
+/* Atmos palette, taken from the game's UI theme (themes/ui_theme.tres)
+   and title/mountain backgrounds. Applied to mdbook's "navy" (dark) and
+   "light" themes. */
+
+:root {
+    --atmos-lilac: #a2a3dd;          /* Hud.COLOR, Color8(162, 163, 221) */
+    --atmos-lilac-dim: #a2a3ddb3;    /* HintLabel, lilac at 0.7 */
+    --atmos-white: #ffffff;          /* highlights, hover, focus */
+    --atmos-red: #f05461;            /* Color(0.94, 0.33, 0.38): danger */
+    --atmos-gold: #ffca45;           /* daze stars */
+    --atmos-void: #0b0017;           /* title screen sky */
+    --atmos-glass: #08081a;          /* panel Color(0.03, 0.03, 0.08) */
+    --atmos-dusk: #170b2e;           /* title screen haze */
+    --atmos-ridge: #241e31;          /* mountain silhouette */
+    --atmos-hill: #2e2842;           /* distant hills */
+    --atmos-outline: #2f1d3b;        /* sprite outline */
+}
+
+.navy {
+    --bg: var(--atmos-void);
+    --fg: #d4d4ef;
+
+    --sidebar-bg: var(--atmos-glass);
+    --sidebar-fg: var(--atmos-lilac);
+    --sidebar-non-existant: #5a5b85;
+    --sidebar-active: var(--atmos-white);
+    --sidebar-spacer: var(--atmos-hill);
+    --sidebar-header-border-color: var(--atmos-lilac-dim);
+
+    --scrollbar: var(--atmos-hill);
+
+    --icons: var(--atmos-lilac);
+    --icons-hover: var(--atmos-white);
+
+    --links: var(--atmos-lilac);
+
+    --inline-code-color: var(--atmos-gold);
+
+    --theme-popup-bg: var(--atmos-glass);
+    --theme-popup-border: var(--atmos-lilac-dim);
+    --theme-hover: var(--atmos-hill);
+
+    --quote-bg: #a2a3dd14;
+    --quote-border: var(--atmos-lilac);
+
+    --warning-border: var(--atmos-red);
+
+    --table-border-color: var(--atmos-hill);
+    --table-header-bg: var(--atmos-ridge);
+    --table-alternate-bg: #a2a3dd0a;
+
+    --searchbar-border-color: var(--atmos-lilac-dim);
+    --searchbar-bg: var(--atmos-glass);
+    --searchbar-fg: var(--atmos-white);
+    --searchbar-shadow-color: transparent;
+    --searchresults-header-fg: var(--atmos-lilac-dim);
+    --searchresults-border-color: var(--atmos-hill);
+    --searchresults-li-bg: var(--atmos-ridge);
+    --search-mark-bg: #a2a3dd66;
+
+    --copy-button-filter: invert(70%) sepia(14%) saturate(800%) hue-rotate(200deg);
+    --copy-button-filter-hover: invert(100%);
+
+    --footnote-highlight: var(--atmos-lilac);
+    --overlay-bg: #0b001799;
+
+    --blockquote-note-color: var(--atmos-lilac);
+    --blockquote-tip-color: #7fd49a;
+    --blockquote-important-color: var(--atmos-gold);
+    --blockquote-warning-color: var(--atmos-gold);
+    --blockquote-caution-color: var(--atmos-red);
+}
+
+.light {
+    --bg: #f3f2fb;
+    --fg: #241e31;
+
+    --sidebar-bg: #e6e5f6;
+    --sidebar-fg: #3d3a66;
+    --sidebar-non-existant: #9a9ac4;
+    --sidebar-active: #5b5cb0;
+    --sidebar-spacer: #cfcfee;
+    --sidebar-header-border-color: var(--atmos-lilac);
+
+    --icons: #6b6ca8;
+    --icons-hover: #2e2842;
+    --links: #5b5cb0;
+    --inline-code-color: #7a3d8f;
+
+    --theme-popup-bg: #f3f2fb;
+    --theme-popup-border: var(--atmos-lilac);
+    --theme-hover: #e0dff4;
+
+    --quote-bg: #a2a3dd22;
+    --quote-border: var(--atmos-lilac);
+    --warning-border: var(--atmos-red);
+
+    --table-border-color: #d8d7f0;
+    --table-header-bg: #cfcfee;
+    --table-alternate-bg: #eae9f8;
+
+    --search-mark-bg: #a2a3dd88;
+    --footnote-highlight: var(--atmos-lilac);
+
+    --blockquote-note-color: #5b5cb0;
+    --blockquote-caution-color: var(--atmos-red);
+}
+
+/* Night sky behind the dark theme's pages. */
+.navy body,
+html.navy {
+    background-color: var(--atmos-void);
+    background-image:
+        linear-gradient(180deg, #0b0017f0 0%, #170b2ee6 70%, #2e2842e6 100%),
+        url("../images/stars.png");
+    background-size: auto, 640px 360px;
+    background-attachment: fixed;
+    image-rendering: pixelated;
+}
+.navy .page-wrapper,
+.navy #menu-bar,
+.navy #mdbook-menu-bar {
+    background-color: transparent;
+}
+.navy #menu-bar.bordered,
+.navy #mdbook-menu-bar.bordered {
+    background-color: #0b0017e6;
+    border-block-end-color: var(--atmos-hill);
+}
+
+/* Headings read like the in-game HUD: uppercase, spaced, white. */
+.content h1, .content h2, .content h3 {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.navy .content h1, .navy .content h2, .navy .content h3 {
+    color: var(--atmos-white);
+}
+.content h1 {
+    border-bottom: 2px solid var(--atmos-lilac);
+    padding-bottom: 0.3em;
+}
+.navy .content h2 {
+    border-bottom: 1px solid var(--atmos-hill);
+    padding-bottom: 0.2em;
+}
+
+/* Links turn white on hover, like the game's buttons. */
+.navy .content a:hover { color: var(--atmos-white); }
+
+/* Dark-glass panels: tables, quotes and code blocks. 4px radius, lilac border at 0.7. */
+.content table {
+    border-radius: 4px;
+    overflow: hidden;
+}
+.navy .content table {
+    background-color: #08081adb;
+    border: 1px solid var(--atmos-lilac-dim);
+}
+.navy .content table thead th {
+    color: var(--atmos-white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85em;
+}
+.navy .content pre, .navy .content pre > code {
+    background-color: #08081adb;
+}
+.navy .content pre {
+    border: 1px solid var(--atmos-lilac-dim);
+    border-radius: 4px;
+}
+.content blockquote {
+    border-radius: 4px;
+}
+
+/* Sidebar: glass panel with a lilac edge, white for the current page. */
+.navy .sidebar {
+    border-right: 1px solid var(--atmos-lilac-dim);
+}
+.navy .chapter li.part-title {
+    color: var(--atmos-white);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.navy .chapter li a.active {
+    color: var(--atmos-white);
+}
+
+/* Book title in the menu bar. */
+.menu-title {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+.navy .menu-title { color: var(--atmos-white); }
+
+::selection { background: #a2a3dd55; }
