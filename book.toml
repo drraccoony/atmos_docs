@@ -1,6 +1,6 @@
 [book]
 title = "Atmos"
-description = "Player guide for Atmos, a 2D survival and base-building game."
+description = "Player guide for Atmos, a 2D survival and base-building game"
 language = "en"
 src = "src"
 
